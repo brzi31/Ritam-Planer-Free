@@ -98,7 +98,7 @@ function CalculatorCard({definition:d,currency}:{definition:Definition;currency:
 export function Calculators() {
   const [currency,setCurrency]=useState(()=>read('goldy-planer:valuta','RSD'))
   return <main className="wrap page-pad"><div className="page-heading"><h1>Kalkulatori</h1><p>Izračunaj ono što ti treba za trening, novac i svakodnevne odluke.</p></div>
-    <label className="currency">Valuta<select value={currency} onChange={e=>{setCurrency(e.target.value);write('goldy-planer:valuta',e.target.value)}}><option value="RSD">Dinar (RSD)</option><option value="EUR">Evro (EUR)</option><option value="KM">Konvertibilna marka (KM)</option></select></label>
+    <label className="currency">Valuta<select aria-label="Valuta" value={currency} onChange={e=>{setCurrency(e.target.value);write('goldy-planer:valuta',e.target.value)}}><option value="RSD">Dinar (RSD)</option><option value="EUR">Evro (EUR)</option><option value="KM">Konvertibilna marka (KM)</option></select></label>
     <div className="index-nav">{calculators.map(item=><a className="chip" key={item.id} href={'#'+item.id}>{item.title}</a>)}</div>
     <div className="calc-grid">{calculators.map(definition=><CalculatorCard key={definition.id} definition={definition} currency={currency}/>)}</div>
     <p className="note">Kalkulatori daju okvirne procene. Promena valute menja oznaku, a unete iznose možeš da upišeš u izabranoj valuti.</p>

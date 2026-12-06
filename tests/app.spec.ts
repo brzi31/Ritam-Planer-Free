@@ -16,7 +16,7 @@ test('početna i navigacija rade na telefonu i u tamnom režimu',async({page})=>
 })
 test('editor čuva izmene i izvozi PDF u izabranom formatu',async({page})=>{
   await page.goto('/napravi?sablon=prazno')
-  await page.getByLabel('Naslov planera').fill('Plan za ponedeljak')
+  await page.getByLabel('Naslov planera',{exact:true}).fill('Plan za ponedeljak')
   await page.getByLabel('Vrsta dela').selectOption('Tabela')
   await page.getByRole('button',{name:'Dodaj deo',exact:true}).click()
   await page.getByRole('button',{name:'Kolona',exact:true}).click()
